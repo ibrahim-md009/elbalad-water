@@ -121,7 +121,7 @@ service cloud.firestore {
         let availPath = /databases/$(database)/documents/availability/$(d.availabilityId);
         return d.keys().hasOnly(['name', 'phone', 'minutes', 'price', 'minutesPerCup',
                                  'pricePerCup', 'availabilityId', 'dateText', 'notes',
-                                 'receiptUrl', 'status', 'createdAt'])
+                                 'receiptUrl', 'receiptFileId', 'status', 'createdAt'])
           && d.keys().hasAll(['name', 'phone', 'minutes', 'price', 'availabilityId',
                               'status', 'createdAt'])
           && d.status == 'pending'

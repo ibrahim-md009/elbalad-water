@@ -8,7 +8,7 @@ import { formatMinutes, formatMoney } from "../lib/format";
 import { useCustomer } from "../context/CustomerContext";
 import { toArabicError } from "../lib/errors";
 import { withTimeout } from "../lib/timeout";
-import { uploadReceipt } from "../services/receipts";
+import { getUploadAuth, uploadReceipt } from "../services/receipts";
 import {
   CUSTOMER_BLOCKED,
   NOT_REGISTERED,
@@ -98,6 +98,8 @@ export default function BookingModal({ open, item, snapshot, settings, onClose, 
     if (!validate()) return;
 
     try {
+      // نطلب توقيع الرفع بالتوازي مع فحص التوفر (فشله لا يوقف شيئًا: نعيد طلبه وقت الرفع)
+      const uploadAuth = getUploadAuth().catch(() => null);
       // تحقق مبكر من التوفر قبل رفع الصورة
       await withTimeout(
         assertMinutesAvailable(snapshot.id, mins),
@@ -106,9 +108,9 @@ export default function BookingModal({ open, item, snapshot, settings, onClose, 
       );
 
       setPhase("uploading");
-      let receiptUrl;
+      let uploaded;
       try {
-        receiptUrl = await withTimeout(uploadReceipt(receipt.file), 45000, UPLOAD_ERROR);
+        uploaded = await withTimeout(uploadReceipt(receipt.file, uploadAuth), 45000, UPLOAD_ERROR);
       } catch (uploadErr) {
         console.error("receipt upload failed:", uploadErr?.code, uploadErr);
         setPhase("idle");
@@ -122,7 +124,8 @@ export default function BookingModal({ open, item, snapshot, settings, onClose, 
           customerPhone: customer.phone,
           minutes: mins,
           availabilityId: snapshot.id,
-          receiptUrl,
+          receiptUrl: uploaded.url,
+          receiptFileId: uploaded.fileId,
           notes,
         }),
         25000,

@@ -43,7 +43,7 @@ export async function assertMinutesAvailable(availabilityId, minutes) {
  * كلاهما داخل Firestore Transaction واحدة، وقواعد Firestore تتحقق منهما من جهة الخادم.
  * طلبان متزامنان على نفس الدقائق: ينجح واحد فقط ولا يصبح الرصيد سالبًا.
  */
-export async function createReservation({ customerPhone, minutes, availabilityId, receiptUrl, notes = '' }) {
+export async function createReservation({ customerPhone, minutes, availabilityId, receiptUrl, receiptFileId = '', notes = '' }) {
   const m = Number(minutes);
   if (!Number.isInteger(m) || m <= 0) throw new AppError('عدد الدقائق غير صحيح.');
   if (!customerPhone) throw new AppError('سجّل اسمك ورقمك أولًا.', NOT_REGISTERED);
@@ -125,6 +125,7 @@ export async function createReservation({ customerPhone, minutes, availabilityId
         dateText: a.dateText || '',
         notes: (notes || '').trim(),
         receiptUrl,
+        ...(receiptFileId ? { receiptFileId } : {}),
         status: S.PENDING,
         createdAt: serverTimestamp(),
       });
