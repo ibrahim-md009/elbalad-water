@@ -4,7 +4,7 @@
 // التوقيع قصير العمر (دقائق) ومربوط بـ token عشوائي. المفتاح الخاص في IMAGEKIT_PRIVATE_KEY (ممنوع يبدأ بـ VITE_).
 import crypto from "node:crypto";
 
-const PROJECT_ID = process.env.PROJECT_ID;
+const PROJECT_ID = process.env.VITE_FIREBASE_PROJECT_ID;
 const FIRESTORE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 const EXPIRES_IN_SECONDS = 5 * 60; // ImageKit يشترط أقل من ساعة
 
