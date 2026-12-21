@@ -23,13 +23,13 @@ export const COLLECTIONS = {
 
 export const SETTINGS_DOC = "general";
 
-/** Cloudinary: ضع اسم الحساب واسم الـ Upload Preset (من نوع Unsigned) */
-export const CLOUDINARY = {
-  cloudName: "e5vp4fq4",
-  uploadPreset: "receipts_unsigned",
+/** ImageKit: المفتاح العام ورابط الـ URL Endpoint (الاتنين غير سريين). المفتاح الخاص يبقى في Vercel فقط */
+export const IMAGEKIT = {
+  publicKey: "public_aUs5J+c8zWpxd1lANkgG7YDsfT4=",
+  urlEndpoint: "https://ik.imagekit.io/iimmdd09",
 };
 
-/** مجلد وصلات الدفع داخل Cloudinary */
+/** مجلد وصلات الدفع داخل ImageKit */
 export const RECEIPTS_FOLDER = "receipts";
 
 /** قيمة الحد الأسبوعي التي تعني «بدون حد» */
