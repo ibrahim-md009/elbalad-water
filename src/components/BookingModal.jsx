@@ -99,7 +99,7 @@ export default function BookingModal({ open, item, snapshot, settings, onClose, 
 
     try {
       // نطلب توقيع الرفع بالتوازي مع فحص التوفر (فشله لا يوقف شيئًا: نعيد طلبه وقت الرفع)
-      const uploadAuth = getUploadAuth().catch(() => null);
+      const uploadAuth = getUploadAuth(customer.phone).catch(() => null);
       // تحقق مبكر من التوفر قبل رفع الصورة
       await withTimeout(
         assertMinutesAvailable(snapshot.id, mins),
@@ -110,7 +110,7 @@ export default function BookingModal({ open, item, snapshot, settings, onClose, 
       setPhase("uploading");
       let uploaded;
       try {
-        uploaded = await withTimeout(uploadReceipt(receipt.file, uploadAuth), 45000, UPLOAD_ERROR);
+        uploaded = await withTimeout(uploadReceipt(receipt.file, customer.phone, uploadAuth), 45000, UPLOAD_ERROR);
       } catch (uploadErr) {
         console.error("receipt upload failed:", uploadErr?.code, uploadErr);
         setPhase("idle");
